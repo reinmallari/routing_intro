@@ -13,16 +13,16 @@
             <div class="collapse navbar-collapse">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('home') }}">Home</a>
+                        <a class="nav-link" href="{{ route('add') }}">add</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('about') }}">About</a>
+                        <a class="nav-link" href="{{ route('subtract') }}">subtract</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('contact') }}">Contact</a>
+                        <a class="nav-link" href="{{ route('multiply') }}">multiply</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('sample_form') }}">Form</a>
+                        <a class="nav-link" href="{{ route('division') }}">division</a>
                     </li>
                 </ul>
             </div>

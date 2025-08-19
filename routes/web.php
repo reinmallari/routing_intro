@@ -17,7 +17,7 @@ use App\Http\Controllers\PageController;
 
 
 Route::get('/', [PageController::class, 'home'])->name('home');
-Route::get('/about', [PageController::class, 'about'])->name('about');
-Route::get('/contact', [PageController::class, 'contact'])->name('contact');
-Route::get('/sample_form', [PageController::class, 'sample_form'])->name('sample_form');
-Route::post('/sample_form_submit', [PageController::class, 'sample_form_submit']);
+Route::get('/add', [PageController::class, 'add'])->name('add');
+Route::get('/subtract', [PageController::class, 'subtract'])->name('subtract');
+Route::get('/multiply', [PageController::class, 'multiply'])->name('multiply');
+Route::get('/division', [PageController::class, 'division'])->name('division');

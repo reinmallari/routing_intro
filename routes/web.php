@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PageController;
+use App\Http\Controllers\AudioController;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,8 +16,4 @@ use App\Http\Controllers\PageController;
 */
 
 
-Route::get('/', [PageController::class, 'home'])->name('home');
-Route::get('/about', [PageController::class, 'about'])->name('about');
-Route::get('/contact', [PageController::class, 'contact'])->name('contact');
-Route::get('/sample_form', [PageController::class, 'sample_form'])->name('sample_form');
-Route::post('/sample_form_submit', [PageController::class, 'sample_form_submit']);
+Route::get('/', [AudioController::class, 'index'])->name('index');

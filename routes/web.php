@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ServerController;
+use App\Http\Controllers\WeatherController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,5 +15,5 @@ use App\Http\Controllers\ServerController;
 |
 */
 
-Route::get('/', [ServerController::class, 'index']);
-Route::get('/servers/status', [ServerController::class, 'getStatus']); // AJAX
+Route::get('/', [WeatherController::class, 'index']);
+Route::get('/weather', [WeatherController::class, 'getWeather']);

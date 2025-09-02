@@ -1,46 +1,41 @@
 $(document).ready(function() {
-    loadServers();
+    $('#getWeather').on('click', function() {
+        let city = $('#city').val();
 
-    $("#refreshBtn").click(function() {
-        loadServers();
-    });
-});
+        $.ajax({
+            url: '/weather',
+            method: 'GET',
+            data: { city: city },
+            success: function(data) {
+            console.log("Weather API response:", data);
 
-function loadServers() {
-    $.ajax({
-        url: "/servers/status",
-        method: "GET",
-        success: function(data) {
-            let tableRows = "";
-
-            data.forEach(function(server, index) {
-
-                let rowStyle = "";
-
-                // Now build the row using the rowStyle
-                tableRows += `
-                    <tr ${rowStyle}>
-                        <td>${index + 1}</td>
-                        <td>${server.hostname}</td>
-                        <td>${server.status}</td>
-                        <td>${server.uptime_days}</td>
-                        <td>${server.cpu_usage}</td>
-                        <td>${server.memory_usage}</td>
-                        <td>${server.ip_address}</td>
-                        <td>${server.location}</td>
-                    </tr>
-                `;
-            });
-
-            // Destroy old DataTable (avoid re-init bug)
-            if ($.fn.DataTable.isDataTable("#serverTable")) {
-                $('#serverTable').DataTable().destroy();
+            if (!data.current || !data.current.condition) {
+                $("#weather-result").html("<p>Weather data unavailable</p>");
+                return;
             }
 
-            $("#serverTableBody").html(tableRows);
+            // Fill UI
+            $('#location').text(`${data.location.name}, ${data.location.country}`);
+            $('#temp').text(`${data.current.temp_c}°C`);
+            $('#condition').text(data.current.condition.text);
+            $('#weather-icon').html(
+                `<img src="https:${data.current.condition.icon}" alt="${data.current.condition.text}">`
+            );
 
-            // Rendering of table DataTable
-            $('#serverTable').DataTable();
-        }
+            // Optional: background class change
+            let condition = data.current.condition.text.toLowerCase();
+            $('body')
+                .removeClass("sunny cloudy rainy snowy")
+                .addClass(
+                    condition.includes("rain") ? "rainy" :
+                    condition.includes("cloud") ? "cloudy" :
+                    condition.includes("snow") ? "snowy" :
+                    "sunny"
+                );
+            },
+            error: function() {
+                alert("City not found or API error.");
+            }
+        });
     });
-}
+});

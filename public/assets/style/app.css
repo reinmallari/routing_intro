@@ -1,0 +1,26 @@
+.sunny {
+    background: linear-gradient(to bottom, #f9d423, #ff4e50);
+    color: white;
+}
+.cloudy {
+    background: linear-gradient(to bottom, #757f9a, #d7dde8);
+    color: #333;
+}
+.rainy {
+    background: linear-gradient(to bottom, #283e51, #485563);
+    color: white;
+}
+.snowy {
+    background: linear-gradient(to bottom, #e6f0f3, #ffffff);
+    color: #333;
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+    color: #FAFAFA;
+}
